@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #0a0a0f;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111118;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a3a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a4a;
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-primary text-bgDark font-display font-bold rounded-lg;
+    @apply transition-all duration-300 transform;
+  }
+  .btn-primary:hover {
+    @apply bg-primary/90 scale-105;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-3 bg-borderColor text-textPrimary font-display font-bold rounded-lg;
+    @apply transition-all duration-300;
+  }
+  .btn-secondary:hover {
+    @apply bg-bgHover;
+  }
+  
+  .card {
+    @apply bg-bgCard border border-borderColor rounded-xl p-4;
+    @apply transition-all duration-300;
+  }
+  .card:hover {
+    @apply border-primary/50 shadow-lg shadow-primary/10;
+  }
+  
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg cursor-pointer;
+    @apply transition-all duration-300;
+  }
+  .nav-item:hover {
+    @apply bg-bgHover text-primary;
+  }
+  
+  .nav-item.active {
+    @apply bg-bgHover text-primary border-l-2 border-primary;
+  }
+}
